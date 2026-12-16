@@ -759,7 +759,7 @@ p {
   margin-top: 18px;
 }
 
-.field > label,
+.field > label:not(.check),
 .field legend,
 .field-head label {
   display: block;
@@ -981,6 +981,7 @@ input[type="range"] {
 
 .keys td:first-child {
   color: var(--text);
+  white-space: nowrap;
 }
 
 /* ---------- Footer ---------- */
