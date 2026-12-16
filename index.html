@@ -123,7 +123,7 @@
         </div>
 
         <div class="result">
-          <output class="result-text" id="result" aria-label="Current password" tabindex="0"></output>
+          <output class="result-text" id="result" aria-label="Current password" aria-describedby="strength-summary" tabindex="0"></output>
           <div class="result-actions">
             <button class="btn btn-ghost" type="button" id="regenerate" aria-keyshortcuts="Control+Enter R">
               <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>New
@@ -138,7 +138,8 @@
           <div class="strength-bar" id="strength-bar" aria-hidden="true">
             <span></span><span></span><span></span><span></span><span></span>
           </div>
-          <p class="strength-text">
+          <p class="sr-only" id="strength-summary"></p>
+          <p class="strength-text" aria-hidden="true">
             <strong id="strength-label">-</strong>
             <span class="strength-bits"><span id="strength-bits">0</span> bits of entropy</span>
           </p>

@@ -1079,6 +1079,31 @@ input[type="range"] {
   }
 }
 
+/* ---------- High contrast ---------- */
+
+@media (forced-colors: active) {
+  .strength-bar span {
+    border: 1px solid CanvasText;
+    background: Canvas !important;
+  }
+
+  .strength[data-level="0"] .strength-bar span:nth-child(-n + 1),
+  .strength[data-level="1"] .strength-bar span:nth-child(-n + 2),
+  .strength[data-level="2"] .strength-bar span:nth-child(-n + 3),
+  .strength[data-level="3"] .strength-bar span:nth-child(-n + 4),
+  .strength[data-level="4"] .strength-bar span:nth-child(-n + 5) {
+    background: CanvasText !important;
+  }
+
+  .segmented input:checked + span {
+    outline: 2px solid Highlight;
+  }
+
+  .btn-primary {
+    border-color: ButtonText;
+  }
+}
+
 /* ---------- Motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {

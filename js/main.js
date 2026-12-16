@@ -60,6 +60,7 @@ const strengthView = {
   label: byId('strength-label'),
   bits: byId('strength-bits'),
   time: byId('crack-time'),
+  summary: byId('strength-summary'),
 };
 
 const toast = createToast(byId('toast'));

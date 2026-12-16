@@ -59,6 +59,7 @@ export function renderResult(el, text, mode) {
  * @property {HTMLElement} label
  * @property {HTMLElement} bits
  * @property {HTMLElement} time
+ * @property {HTMLElement} summary  Screen reader text for the whole meter.
  */
 
 /**
@@ -71,10 +72,12 @@ export function renderStrength(view, data) {
     view.label.textContent = '-';
     view.bits.textContent = '0';
     view.time.textContent = '-';
+    view.summary.textContent = 'No strength estimate.';
     return;
   }
   view.root.dataset.level = String(data.level);
   view.label.textContent = data.label;
   view.bits.textContent = data.bits.toFixed(1);
   view.time.textContent = data.time;
+  view.summary.textContent = `Strength: ${data.label}, ${data.bits.toFixed(1)} bits of entropy.`;
 }
