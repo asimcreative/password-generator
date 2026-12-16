@@ -1,0 +1,24 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## 1.0.0 - 2026-12-16
+
+First release.
+
+### Added
+
+- Random passwords from 4 to 128 characters with lowercase, uppercase, digits and symbols.
+- Option to avoid look-alike characters (`I l 1 | O 0 o`).
+- Option to use every selected character set at least once, implemented by redrawing so all valid passwords stay equally likely.
+- Passphrases of 3 to 20 words from the EFF Large Wordlist (7,775 words, CC BY 3.0 US) with separator, capitalisation and number options.
+- Unbiased index selection over `crypto.getRandomValues` using rejection sampling.
+- Entropy in bits with the arithmetic explained, exact counting for the every-set rule, a five-step strength meter and average guess time at 10 billion guesses per second.
+- Bulk list of up to 100 with per-item copy and copy all.
+- Optional clipboard auto-clear after 15 seconds to 2 minutes that leaves newer clipboard content alone.
+- Keyboard shortcuts (Ctrl/Cmd + Enter, R, C) with an option to turn off single-key shortcuts.
+- Light and dark themes, responsive layout down to 360px, reduced motion and high contrast support, screen reader announcements.
+- Settings remembered in `localStorage`; passwords are never stored.
+- Unit tests for all pure logic with `node:test`.
