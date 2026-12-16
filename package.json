@@ -1,6 +1,6 @@
 {
   "name": "password-generator",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Secure password and passphrase generator that runs entirely in your browser: crypto.getRandomValues with unbiased rejection sampling, entropy in bits, strength meter, bulk lists and clipboard auto-clear. Works offline.",
   "type": "module",
   "private": true,
