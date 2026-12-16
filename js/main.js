@@ -7,10 +7,11 @@ import {
   passwordEntropy,
   strengthFor,
 } from './lib/entropy.js';
-import { createPassphrase, passphraseProblem } from './lib/passphrase.js';
-import { createPassword, passwordProblem } from './lib/password.js';
-import { STORAGE_KEY, normalizeSettings, parseSettings } from './lib/settings.js';
+import { createPassphrase, createPassphrases, passphraseProblem } from './lib/passphrase.js';
+import { createPassword, createPasswords, passwordProblem } from './lib/password.js';
+import { MAX_COUNT, MIN_COUNT, STORAGE_KEY, clampInt, normalizeSettings, parseSettings } from './lib/settings.js';
 import { WORDS } from './lib/wordlist.js';
+import { renderBulk } from './ui/bulk.js';
 import { byId, copyText, createToast, debounce } from './ui/dom.js';
 import { renderResult, renderStrength } from './ui/output.js';
 import { initTheme } from './ui/theme.js';
@@ -41,6 +42,11 @@ const ui = {
   separator: /** @type {HTMLSelectElement} */ (byId('separator')),
   capitalize: /** @type {HTMLInputElement} */ (byId('capitalize')),
   addNumber: /** @type {HTMLInputElement} */ (byId('add-number')),
+  count: /** @type {HTMLInputElement} */ (byId('count')),
+  bulkCreate: /** @type {HTMLButtonElement} */ (byId('bulk-create')),
+  bulkCopy: /** @type {HTMLButtonElement} */ (byId('bulk-copy')),
+  bulkList: /** @type {HTMLOListElement} */ (byId('bulk-list')),
+  bulkEmpty: byId('bulk-empty'),
   announcer: byId('announcer'),
 };
 
@@ -55,6 +61,9 @@ const toast = createToast(byId('toast'));
 
 /** The value on screen. Kept in memory only, never stored. */
 let current = '';
+
+/** The bulk list, also memory only. */
+let bulk = /** @type {string[]} */ ([]);
 
 /** @returns {import('./lib/settings.js').Settings} */
 function loadSettings() {
@@ -113,6 +122,7 @@ function writeSettings(s) {
   ui.separator.value = s.separator;
   ui.capitalize.checked = s.capitalize;
   ui.addNumber.checked = s.addNumber;
+  ui.count.value = String(s.count);
   extraSettings = { count: s.count, autoClear: s.autoClear, shortcuts: s.shortcuts };
 }
 
@@ -183,10 +193,38 @@ function regenerate() {
   announce(`New ${kind} ready. ${label}, ${Math.round(bits)} bits.`);
 }
 
-async function copyCurrent() {
-  if (!current) return;
-  const ok = await copyText(current);
-  toast(ok ? 'Copied to clipboard' : 'Copy failed. Select the text and copy it manually.');
+/**
+ * @param {string} value
+ * @param {string} message
+ */
+async function copyValue(value, message) {
+  if (!value) return;
+  const ok = await copyText(value);
+  toast(ok ? message : 'Copy failed. Select the text and copy it manually.');
+}
+
+function copyCurrent() {
+  return copyValue(current, 'Copied to clipboard');
+}
+
+function createBulk() {
+  const count = clampInt(ui.count.value, MIN_COUNT, MAX_COUNT, 10);
+  ui.count.value = String(count);
+  extraSettings = { ...extraSettings, count };
+  const s = readSettings();
+  saveSettings(s);
+
+  const problem = problemFor(s);
+  if (problem) {
+    toast(problem);
+    return;
+  }
+  bulk = s.mode === 'passphrase' ? createPassphrases(count, s) : createPasswords(count, s);
+  renderBulk(ui.bulkList, bulk, (value, index) => copyValue(value, `Copied item ${index + 1}`));
+  ui.bulkEmpty.hidden = true;
+  ui.bulkCopy.disabled = false;
+  const kind = s.mode === 'passphrase' ? 'passphrases' : 'passwords';
+  ui.announcer.textContent = `Created a list of ${count} ${kind}.`;
 }
 
 /**
@@ -232,6 +270,11 @@ ui.form.addEventListener('submit', (event) => {
 ui.modeInputs.forEach((input) => input.addEventListener('change', regenerate));
 ui.regenerate.addEventListener('click', regenerate);
 ui.copy.addEventListener('click', copyCurrent);
+ui.bulkCreate.addEventListener('click', createBulk);
+ui.bulkCopy.addEventListener('click', () => copyValue(bulk.join('\n'), `Copied ${bulk.length} lines`));
+ui.count.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') createBulk();
+});
 
 writeSettings(loadSettings());
 regenerate();
