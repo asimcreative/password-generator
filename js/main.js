@@ -12,6 +12,7 @@ import { createPassword, createPasswords, passwordProblem } from './lib/password
 import { MAX_COUNT, MIN_COUNT, STORAGE_KEY, clampInt, normalizeSettings, parseSettings } from './lib/settings.js';
 import { WORDS } from './lib/wordlist.js';
 import { renderBulk } from './ui/bulk.js';
+import { createAutoClear } from './ui/clipboard.js';
 import { byId, copyText, createToast, debounce } from './ui/dom.js';
 import { renderResult, renderStrength } from './ui/output.js';
 import { initTheme } from './ui/theme.js';
@@ -47,6 +48,8 @@ const ui = {
   bulkCopy: /** @type {HTMLButtonElement} */ (byId('bulk-copy')),
   bulkList: /** @type {HTMLOListElement} */ (byId('bulk-list')),
   bulkEmpty: byId('bulk-empty'),
+  autoClear: /** @type {HTMLSelectElement} */ (byId('auto-clear')),
+  clipboardStatus: byId('clipboard-status'),
   announcer: byId('announcer'),
 };
 
@@ -58,6 +61,14 @@ const strengthView = {
 };
 
 const toast = createToast(byId('toast'));
+
+const autoClear = createAutoClear({
+  status: ui.clipboardStatus,
+  delay: () => readSettings().autoClear,
+  announce: (message) => {
+    ui.announcer.textContent = message;
+  },
+});
 
 /** The value on screen. Kept in memory only, never stored. */
 let current = '';
@@ -123,6 +134,7 @@ function writeSettings(s) {
   ui.capitalize.checked = s.capitalize;
   ui.addNumber.checked = s.addNumber;
   ui.count.value = String(s.count);
+  ui.autoClear.value = String(s.autoClear);
   extraSettings = { count: s.count, autoClear: s.autoClear, shortcuts: s.shortcuts };
 }
 
@@ -201,6 +213,7 @@ async function copyValue(value, message) {
   if (!value) return;
   const ok = await copyText(value);
   toast(ok ? message : 'Copy failed. Select the text and copy it manually.');
+  if (ok) autoClear.track(value);
 }
 
 function copyCurrent() {
@@ -271,6 +284,11 @@ ui.modeInputs.forEach((input) => input.addEventListener('change', regenerate));
 ui.regenerate.addEventListener('click', regenerate);
 ui.copy.addEventListener('click', copyCurrent);
 ui.bulkCreate.addEventListener('click', createBulk);
+ui.autoClear.addEventListener('change', () => {
+  extraSettings = { ...extraSettings, autoClear: Number(ui.autoClear.value) };
+  saveSettings(readSettings());
+  if (!readSettings().autoClear) autoClear.cancel();
+});
 ui.bulkCopy.addEventListener('click', () => copyValue(bulk.join('\n'), `Copied ${bulk.length} lines`));
 ui.count.addEventListener('keydown', (event) => {
   if (event.key === 'Enter') createBulk();
