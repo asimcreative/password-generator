@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Password Generator: strong passwords and passphrases, made in your browser</title>
+  <meta name="description" content="Free, open-source password and passphrase generator. Uses crypto.getRandomValues with unbiased selection, shows entropy in bits, creates bulk lists and can clear your clipboard. Runs offline; nothing leaves your browser.">
+  <meta name="author" content="Muhammad Asim Saleem">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#030807" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://asimcreative.github.io/password-generator/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Password Generator by Asim Saleem">
+  <meta property="og:title" content="Password Generator: strong passwords and passphrases, made in your browser">
+  <meta property="og:description" content="Secure random passwords and EFF word list passphrases with an honest entropy estimate. Works offline; nothing leaves your browser.">
+  <meta property="og:url" content="https://asimcreative.github.io/password-generator/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Password Generator: strong passwords and passphrases, made in your browser">
+  <meta name="twitter:description" content="Secure random passwords and passphrases with an honest entropy estimate. Works offline; nothing leaves your browser.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Password Generator",
+    "url": "https://asimcreative.github.io/password-generator/",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "author": { "@type": "Person", "name": "Muhammad Asim Saleem", "url": "https://www.asimsaleem.dev" }
+  }
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Apply the saved or system theme before first paint to avoid a flash.
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('pwg-theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="i-logo" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M9 15.5h.01M12 15.5h.01M15 15.5h.01"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11.5" height="11.5" rx="2.5"/><path d="M5.5 15H5a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 5 3.5h8.5A1.5 1.5 0 0 1 15 5v.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6.5 9.5 17 4 11.5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 13.4A8.5 8.5 0 1 1 10.6 3.5a6.6 6.6 0 0 0 9.9 9.9Z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.7M19 12.9a10 10 0 0 0-2.4-1.7M2 9.4a15 15 0 0 1 4.3-2.8M22 9.4A15 15 0 0 0 11 5.6M12 20h.01"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M7.5 14h9"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#tool">Skip to the generator</a>
+
+  <noscript>
+    <div class="noscript-banner">This tool needs JavaScript. Everything runs locally in your browser; nothing is sent anywhere.</div>
+  </noscript>
+
+  <div class="file-banner" id="file-banner" hidden>
+    This page uses JavaScript modules, which browsers do not load from <code>file://</code>.
+    Run <code>npx serve .</code> in this folder and open the address it prints.
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Password Generator, home">
+        <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-logo"/></svg></span>
+        <span class="brand-name">Password Generator <span>by Asim Saleem</span></span>
+      </a>
+      <div class="header-actions">
+        <a class="icon-btn" href="https://github.com/asimcreative/password-generator" aria-label="Source code on GitHub">
+          <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
+        </a>
+        <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Switch to light theme">
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Free and open source</p>
+      <h1 id="hero-title">Strong passwords, <span class="accent">made on your device</span></h1>
+      <p class="lede">
+        Random passwords and memorable passphrases from your browser's cryptographic random number source,
+        with an honest estimate of how hard they are to guess.
+      </p>
+      <ul class="chips" aria-label="Highlights">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Nothing leaves your browser</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-wifi-off"/></svg> Works offline</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Unbiased Web Crypto randomness</li>
+      </ul>
+    </section>
+
+    <div class="wrap workspace">
+      <section class="panel tool" id="tool" aria-labelledby="tool-title" tabindex="-1">
+        <div class="panel-title">
+          <h2 id="tool-title">Your new password</h2>
+          <fieldset class="segmented" id="mode">
+            <legend class="sr-only">Type</legend>
+            <label><input type="radio" name="mode" value="password" checked><span>Password</span></label>
+            <label><input type="radio" name="mode" value="passphrase"><span>Passphrase</span></label>
+          </fieldset>
+        </div>
+
+        <div class="result">
+          <output class="result-text" id="result" aria-label="Current password" tabindex="0"></output>
+          <div class="result-actions">
+            <button class="btn btn-ghost" type="button" id="regenerate" aria-keyshortcuts="Control+Enter R">
+              <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>New
+            </button>
+            <button class="btn btn-primary" type="button" id="copy" aria-keyshortcuts="C">
+              <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="strength" id="strength">
+          <div class="strength-bar" id="strength-bar" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <p class="strength-text">
+            <strong id="strength-label">-</strong>
+            <span class="strength-bits"><span id="strength-bits">0</span> bits of entropy</span>
+          </p>
+          <p class="strength-time">
+            <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+            <span>Average time to guess at 10 billion guesses a second: <strong id="crack-time">-</strong></span>
+          </p>
+        </div>
+
+        <p class="problem" id="problem" role="alert" hidden></p>
+
+        <form class="options" id="options" novalidate>
+          <div id="password-options">
+            <div class="field">
+              <div class="field-head">
+                <label for="length">Length</label>
+                <span class="hint" id="length-hint">4 to 128 characters</span>
+              </div>
+              <div class="range-row">
+                <input type="range" id="length-range" min="4" max="128" value="20" aria-label="Length slider" aria-describedby="length-hint">
+                <input type="number" id="length" min="4" max="128" value="20" inputmode="numeric" aria-describedby="length-hint">
+              </div>
+            </div>
+
+            <fieldset class="field checks">
+              <legend>Characters</legend>
+              <label class="check"><input type="checkbox" id="set-lower" checked> <span>Lowercase <code>a-z</code></span></label>
+              <label class="check"><input type="checkbox" id="set-upper" checked> <span>Uppercase <code>A-Z</code></span></label>
+              <label class="check"><input type="checkbox" id="set-digits" checked> <span>Digits <code>0-9</code></span></label>
+              <label class="check"><input type="checkbox" id="set-symbols" checked> <span>Symbols <code>!#$%&amp;*@^~</code> and more</span></label>
+            </fieldset>
+
+            <div class="field checks">
+              <label class="check"><input type="checkbox" id="exclude-ambiguous"> <span>Avoid look-alikes <code>I l 1 | O 0 o</code></span></label>
+              <label class="check"><input type="checkbox" id="require-each" checked> <span>Use every selected set at least once</span></label>
+            </div>
+          </div>
+
+          <div id="passphrase-options" hidden>
+            <div class="field">
+              <div class="field-head">
+                <label for="words">Words</label>
+                <span class="hint" id="words-hint">3 to 20 words</span>
+              </div>
+              <div class="range-row">
+                <input type="range" id="words-range" min="3" max="20" value="5" aria-label="Words slider" aria-describedby="words-hint">
+                <input type="number" id="words" min="3" max="20" value="5" inputmode="numeric" aria-describedby="words-hint">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="separator">Separator</label>
+              <select id="separator">
+                <option value="-">Hyphen (-)</option>
+                <option value=" ">Space</option>
+                <option value=".">Period (.)</option>
+                <option value="_">Underscore (_)</option>
+                <option value=",">Comma (,)</option>
+                <option value="">None</option>
+              </select>
+            </div>
+
+            <div class="field checks">
+              <label class="check"><input type="checkbox" id="capitalize"> <span>Capitalise each word</span></label>
+              <label class="check"><input type="checkbox" id="add-number"> <span>Add a number from 0 to 99</span></label>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <div class="side">
+        <section class="panel" aria-labelledby="explain-title">
+          <h2 id="explain-title">Where the bits come from</h2>
+          <p class="explanation" id="explanation"></p>
+          <p class="panel-sub">
+            Entropy measures how many equally likely results these settings can produce. The estimate assumes an attacker
+            knows exactly how the password was made and only lacks the random choices, so it is a fair measure
+            for random passwords, not for ones a person picked.
+          </p>
+          <p class="panel-sub">
+            The guess time is an average for an offline attack on a fast, unsalted hash. Websites that limit login attempts
+            or store passwords with a slow hash make guessing far slower. Around 64 bits is strong for most accounts;
+            80 or more is a good target for a password manager's main password.
+          </p>
+        </section>
+
+        <section class="panel" aria-labelledby="clipboard-title">
+          <h2 id="clipboard-title">Clipboard &amp; keyboard</h2>
+          <div class="field">
+            <label for="auto-clear">Clear the clipboard after copying</label>
+            <select id="auto-clear" aria-describedby="auto-clear-hint">
+              <option value="0">Never</option>
+              <option value="15">After 15 seconds</option>
+              <option value="30">After 30 seconds</option>
+              <option value="60">After 1 minute</option>
+              <option value="120">After 2 minutes</option>
+            </select>
+            <p class="hint" id="auto-clear-hint">
+              Works while this tab stays open. If the browser lets the page read the clipboard, it is only cleared when it
+              still holds what you copied here; otherwise it is cleared anyway. Clipboard history tools may keep their own copy.
+            </p>
+            <p class="clipboard-status" id="clipboard-status" aria-live="polite"></p>
+          </div>
+          <div class="field checks">
+            <label class="check"><input type="checkbox" id="shortcuts" checked> <span>Single-key shortcuts (<kbd>R</kbd> new, <kbd>C</kbd> copy)</span></label>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel bulk" aria-labelledby="bulk-title">
+        <div class="panel-title">
+          <div>
+            <h2 id="bulk-title">Bulk list</h2>
+            <p class="panel-sub">Create up to 100 at once with the settings above, for seeding accounts or test data.</p>
+          </div>
+          <div class="bulk-controls">
+            <label for="count" class="sr-only">How many</label>
+            <input type="number" id="count" min="1" max="100" value="10" inputmode="numeric">
+            <button class="btn btn-ghost" type="button" id="bulk-create"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Create list</button>
+            <button class="btn btn-primary" type="button" id="bulk-copy" disabled><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy all</button>
+          </div>
+        </div>
+        <ol class="bulk-list" id="bulk-list" aria-label="Bulk list"></ol>
+        <p class="bulk-empty" id="bulk-empty">Nothing here yet. Choose how many and press Create list.</p>
+      </section>
+    </div>
+
+    <div class="wrap info">
+      <section class="panel" aria-labelledby="how-title">
+        <h2 id="how-title">How to use</h2>
+        <ol class="steps">
+          <li>Pick <strong>Password</strong> for a random string or <strong>Passphrase</strong> for a run of real words that is easier to type and remember.</li>
+          <li>Adjust the length or word count and the character options. The strength meter and the explanation update as you go.</li>
+          <li>Press <strong>Copy</strong> and paste it into your password manager or the sign-up form. Press <strong>New</strong> for another one.</li>
+          <li>Need several? Set a number under <strong>Bulk list</strong> and copy them all at once, one per line.</li>
+        </ol>
+      </section>
+
+      <section class="panel" aria-labelledby="keys-title">
+        <h2 id="keys-title">Keyboard shortcuts</h2>
+        <table class="keys">
+          <thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead>
+          <tbody>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>Enter</kbd> (<kbd>⌘</kbd> + <kbd>Enter</kbd> on Mac)</td><td>Make a new one, works anywhere</td></tr>
+            <tr><td><kbd>R</kbd></td><td>Make a new one</td></tr>
+            <tr><td><kbd>C</kbd></td><td>Copy the current one</td></tr>
+            <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd></td><td>Move between controls</td></tr>
+          </tbody>
+        </table>
+        <p class="panel-sub">Single-key shortcuts are ignored while you type in a field, and you can turn them off.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="privacy-title">
+        <h2 id="privacy-title">Private by design</h2>
+        <p>
+          Everything happens in this page. Passwords are made with <code>crypto.getRandomValues</code> and never sent,
+          logged or saved. Only your settings, such as length and theme, are kept in this browser's local storage.
+          There are no trackers, no analytics and no external requests, so the page keeps working offline.
+        </p>
+        <p>
+          Each character or word is chosen with rejection sampling, which avoids the small bias you get from a plain
+          remainder (<code>%</code>) on random numbers.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="privacy">
+        <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+        <span>Nothing leaves your browser. No passwords are stored, and there is no tracking.</span>
+      </p>
+      <p>
+        Built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>
+        &middot; <a href="https://github.com/asimcreative/password-generator">Source on GitHub</a>
+      </p>
+    </div>
+    <div class="wrap">
+      <p class="disclaimer">
+        Passphrases use the <a href="https://www.eff.org/dice">EFF Large Wordlist</a> by the Electronic Frontier Foundation,
+        licensed under <a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a> (one word removed).
+      </p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <p class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></p>
+
+  <script>
+    if (location.protocol === 'file:') {
+      document.getElementById('file-banner').hidden = false;
+    }
+  </script>
+</body>
+</html>
