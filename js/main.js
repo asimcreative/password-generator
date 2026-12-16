@@ -10,6 +10,7 @@ import {
 import { createPassphrase, createPassphrases, passphraseProblem } from './lib/passphrase.js';
 import { createPassword, createPasswords, passwordProblem } from './lib/password.js';
 import { MAX_COUNT, MIN_COUNT, STORAGE_KEY, clampInt, normalizeSettings, parseSettings } from './lib/settings.js';
+import { isTextField, shortcutFor } from './lib/shortcuts.js';
 import { WORDS } from './lib/wordlist.js';
 import { renderBulk } from './ui/bulk.js';
 import { createAutoClear } from './ui/clipboard.js';
@@ -50,6 +51,7 @@ const ui = {
   bulkEmpty: byId('bulk-empty'),
   autoClear: /** @type {HTMLSelectElement} */ (byId('auto-clear')),
   clipboardStatus: byId('clipboard-status'),
+  shortcuts: /** @type {HTMLInputElement} */ (byId('shortcuts')),
   announcer: byId('announcer'),
 };
 
@@ -135,6 +137,7 @@ function writeSettings(s) {
   ui.addNumber.checked = s.addNumber;
   ui.count.value = String(s.count);
   ui.autoClear.value = String(s.autoClear);
+  ui.shortcuts.checked = s.shortcuts;
   extraSettings = { count: s.count, autoClear: s.autoClear, shortcuts: s.shortcuts };
 }
 
@@ -290,6 +293,29 @@ ui.autoClear.addEventListener('change', () => {
   if (!readSettings().autoClear) autoClear.cancel();
 });
 ui.bulkCopy.addEventListener('click', () => copyValue(bulk.join('\n'), `Copied ${bulk.length} lines`));
+ui.shortcuts.addEventListener('change', () => {
+  extraSettings = { ...extraSettings, shortcuts: ui.shortcuts.checked };
+  saveSettings(readSettings());
+});
+
+document.addEventListener('keydown', (event) => {
+  const selection = window.getSelection();
+  const action = shortcutFor({
+    key: event.key,
+    ctrlKey: event.ctrlKey,
+    metaKey: event.metaKey,
+    altKey: event.altKey,
+    repeat: event.repeat,
+    inField: isTextField(/** @type {HTMLInputElement | null} */ (event.target)),
+    hasSelection: Boolean(selection && !selection.isCollapsed),
+    singleKeys: ui.shortcuts.checked,
+  });
+  if (!action) return;
+  event.preventDefault();
+  if (action === 'regenerate') regenerate();
+  else copyCurrent();
+});
+
 ui.count.addEventListener('keydown', (event) => {
   if (event.key === 'Enter') createBulk();
 });
