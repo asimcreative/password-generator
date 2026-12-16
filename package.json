@@ -1,0 +1,34 @@
+{
+  "name": "password-generator",
+  "version": "1.0.0",
+  "description": "Secure password and passphrase generator that runs entirely in your browser: crypto.getRandomValues with unbiased rejection sampling, entropy in bits, strength meter, bulk lists and clipboard auto-clear. Works offline.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "password generator",
+    "passphrase generator",
+    "diceware",
+    "eff wordlist",
+    "password entropy",
+    "secure random",
+    "privacy",
+    "offline"
+  ],
+  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "license": "MIT",
+  "homepage": "https://asimcreative.github.io/password-generator/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asimcreative/password-generator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/asimcreative/password-generator/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
