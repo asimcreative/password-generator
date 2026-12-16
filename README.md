@@ -17,7 +17,7 @@
 - **Use every selected set at least once**, without skewing the odds (see [How it works](#how-it-works)).
 - **Entropy in bits with the arithmetic shown**, a five-step strength meter and an average time to guess at 10 billion guesses per second.
 - **Bulk list** of up to 100 passwords or passphrases, with per-item copy and copy all (one per line).
-- **Clipboard auto-clear** after 15 seconds to 2 minutes, which leaves the clipboard alone if you have copied something else since.
+- **Clipboard auto-clear** (off by default): clear the clipboard 15 seconds to 2 minutes after copying, while this tab stays open. If the browser has already given the page permission to read the clipboard, it is left alone when you have copied something else since; without that permission it is cleared regardless (see [Clipboard auto-clear](#clipboard-auto-clear)).
 - **Keyboard shortcuts**, light and dark themes (follows your system, with a toggle), works down to 360px wide, respects reduced motion and high contrast mode, and announces results to screen readers.
 - **Private.** No network requests, no analytics, no trackers. Passwords are never stored; only your settings are kept in `localStorage`.
 
@@ -53,7 +53,7 @@ The guess time is the average (half the search space) at 10<sup>10</sup> guesses
 
 ### Clipboard auto-clear
 
-When the timer runs out, the page reads the clipboard only if the browser has already granted read permission (so you never get a surprise prompt). If it still holds what you copied, it is cleared; if you copied something else, it is left alone. If the clipboard cannot be read, it is cleared, as requested. Browsers only allow this while the tab is open, and writing needs the page to have focus, so if you are in another app it is cleared when you return. Clipboard history tools (for example Windows <kbd>Win</kbd> + <kbd>V</kbd>) may keep their own copy.
+It is off by default; pick a delay under *Clipboard & keyboard* and the choice is remembered. Every copy (single, per-item or copy all) restarts the timer for the latest copied text. When the timer runs out, the page reads the clipboard only if the browser has already granted read permission (so you never get a surprise prompt). If it still holds what you copied, it is cleared; if you copied something else, it is left alone. If the clipboard cannot be read, it is cleared, as requested. The page never asks for that permission itself, so unless you have already allowed this site to read the clipboard, it is cleared regardless. The timer only runs while the tab is open: if you close or reload the tab first, nothing is cleared. Writing needs the page to have focus, so if you are in another tab or app when the timer runs out, it is cleared when you come back to this tab. If the browser offers no Clipboard API (for example on plain `http://`), the page says it cannot clear the clipboard. Clipboard history tools (for example Windows <kbd>Win</kbd> + <kbd>V</kbd>) may keep their own copy.
 
 ## Run locally
 

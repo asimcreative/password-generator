@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## 1.0.1 - 2026-12-16
+
+### Changed
+
+- README now describes clipboard auto-clear exactly as it works: it is off by default, it only runs while the tab is open, it leaves newer clipboard content alone only when the browser has already granted clipboard-read permission (otherwise it clears regardless), and it waits for the tab to regain focus before clearing.
+
 ## 1.0.0 - 2026-12-16
 
 First release.
