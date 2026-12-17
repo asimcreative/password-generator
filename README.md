@@ -1,12 +1,14 @@
-# Password Generator
+# Password Generator: free strong password and passphrase generator
 
-**A secure password and passphrase generator that runs entirely in your browser.** It uses `crypto.getRandomValues` with unbiased rejection sampling, shows an honest entropy estimate in bits, creates bulk lists and can clear your clipboard after copying. No build step, no dependencies, works offline, and nothing ever leaves the page.
+Password Generator is a free, open-source strong password generator for anyone who needs random passwords or memorable passphrases, made entirely in the browser with `crypto.getRandomValues` and unbiased rejection sampling. It shows an honest entropy estimate in bits, creates bulk lists and can clear your clipboard after copying. No build step, no dependencies, works offline, and nothing ever leaves the page. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
-[![CI](https://github.com/asimcreative/password-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/password-generator/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-00a67d.svg)](LICENSE)
-![No build step](https://img.shields.io/badge/build-none-00a67d.svg)
+[![CI](https://github.com/asimcreative/password-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/password-generator/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-00a67d.svg)](LICENSE) ![No build step](https://img.shields.io/badge/build-none-00a67d.svg)
 
 **Live demo:** https://asimcreative.github.io/password-generator/
+
+**Run locally:** `git clone https://github.com/asimcreative/password-generator.git && cd password-generator && npx serve .`
+
+![Password Generator showing a random 20-character password rated very strong at 129.7 bits of entropy, with length and character options and the entropy explanation](docs/screenshot.png)
 
 ## Features
 
@@ -106,6 +108,28 @@ They check that biased values are rejected (with a deterministic random source),
 ## Word list
 
 Passphrases use the [EFF Large Wordlist for Passphrases](https://www.eff.org/dice) by the Electronic Frontier Foundation, licensed under [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/). The dice numbers were dropped and one word was removed, leaving 7,775 words; entropy is calculated from that real count. Details are in [NOTICE.md](NOTICE.md).
+
+## FAQ
+
+### Is this password generator safe to use?
+
+Yes. Every password is made on your device with the Web Crypto API (`crypto.getRandomValues`) and is never sent, logged or saved. The page makes no network requests and has no trackers; only your settings are kept in `localStorage`.
+
+### How long should a strong password be?
+
+Around 64 bits of entropy is strong for most accounts, and 80 or more suits a password manager's main password. A random 12-character password from all four character sets is about 78 bits; the default of 20 characters is about 130 bits.
+
+### Password or passphrase: which is better?
+
+Both are strong when they are random. A passphrase uses words from the 7,775-word EFF Large Wordlist, about 12.9 bits per word, so six words give about 77.5 bits and are easier to type and remember than random characters.
+
+### Can I generate many passwords at once?
+
+Yes. The bulk list creates up to 100 passwords or passphrases with your current settings, with a copy button for each one and Copy all for the whole list, one per line.
+
+### Does it work offline, and is it free?
+
+Yes to both. It is a single static page under the MIT License with no external requests, so once it has loaded it keeps working without an internet connection.
 
 ## Contributing
 

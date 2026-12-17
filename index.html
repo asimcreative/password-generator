@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Password Generator: strong passwords and passphrases, made in your browser</title>
-  <meta name="description" content="Free, open-source password and passphrase generator. Uses crypto.getRandomValues with unbiased selection, shows entropy in bits, creates bulk lists and can clear your clipboard. Runs offline; nothing leaves your browser.">
+  <title>Strong Password Generator: Random Passwords &amp; Passphrases</title>
+  <meta name="description" content="Free strong password generator: random passwords and passphrases made in your browser with crypto.getRandomValues, entropy in bits and bulk lists.">
   <meta name="author" content="Muhammad Asim Saleem">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#030807" media="(prefers-color-scheme: dark)">
@@ -14,24 +14,90 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Password Generator by Asim Saleem">
-  <meta property="og:title" content="Password Generator: strong passwords and passphrases, made in your browser">
+  <meta property="og:title" content="Strong Password Generator: random passwords and passphrases">
   <meta property="og:description" content="Secure random passwords and EFF word list passphrases with an honest entropy estimate. Works offline; nothing leaves your browser.">
   <meta property="og:url" content="https://asimcreative.github.io/password-generator/">
+  <meta property="og:image" content="https://asimcreative.github.io/password-generator/docs/screenshot.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="Password Generator showing a 20-character password rated very strong with 129.7 bits of entropy">
   <meta property="og:locale" content="en_US">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Password Generator: strong passwords and passphrases, made in your browser">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Strong Password Generator: random passwords and passphrases">
   <meta name="twitter:description" content="Secure random passwords and passphrases with an honest entropy estimate. Works offline; nothing leaves your browser.">
+  <meta name="twitter:image" content="https://asimcreative.github.io/password-generator/docs/screenshot.png">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Password Generator",
+    "alternateName": "Strong password and passphrase generator",
     "url": "https://asimcreative.github.io/password-generator/",
+    "description": "Free, open-source password and passphrase generator that runs in the browser. Uses crypto.getRandomValues with unbiased selection, shows entropy in bits, creates bulk lists of up to 100 and can clear the clipboard after copying.",
     "applicationCategory": "SecurityApplication",
-    "operatingSystem": "Any",
+    "operatingSystem": "Any (web browser)",
+    "browserRequirements": "Requires JavaScript",
     "isAccessibleForFree": true,
-    "author": { "@type": "Person", "name": "Muhammad Asim Saleem", "url": "https://www.asimsaleem.dev" }
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "image": "https://asimcreative.github.io/password-generator/docs/screenshot.png",
+    "codeRepository": "https://github.com/asimcreative/password-generator",
+    "license": "https://opensource.org/licenses/MIT",
+    "author": {
+      "@type": "Person",
+      "name": "Muhammad Asim Saleem",
+      "url": "https://www.asimsaleem.dev",
+      "sameAs": ["https://github.com/asimcreative", "https://www.linkedin.com/in/asimcreative"]
+    }
+  }
+  </script>
+
+  <script type="application/ld+json" id="faq-jsonld">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is this password generator safe to use?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Every password is made on your device with the Web Crypto API (crypto.getRandomValues) and is never sent, logged or saved. The page makes no network requests and has no trackers."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long should a strong password be?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Around 64 bits of entropy is strong for most accounts, and 80 or more suits a password manager's main password. A random 12-character password from all four character sets is about 78 bits; the default of 20 characters is about 130 bits."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Password or passphrase: which is better?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Both are strong when they are random. A passphrase uses words from the 7,775-word EFF Large Wordlist, about 12.9 bits per word, so six words give about 77.5 bits and are easier to type and remember than random characters."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I generate many passwords at once?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The bulk list creates up to 100 passwords or passphrases with your current settings, with a copy button for each one and Copy all for the whole list, one per line."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it work offline, and is it free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes to both. It is a single static page under the MIT License with no external requests, so once it has loaded it keeps working without an internet connection."
+        }
+      }
+    ]
   }
   </script>
 
@@ -99,10 +165,10 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Free and open source</p>
-      <h1 id="hero-title">Strong passwords, <span class="accent">made on your device</span></h1>
+      <h1 id="hero-title">Strong password generator: <span class="accent">random passwords and passphrases</span></h1>
       <p class="lede">
-        Random passwords and memorable passphrases from your browser's cryptographic random number source,
-        with an honest estimate of how hard they are to guess.
+        Password Generator is a free, open-source tool that makes strong random passwords and memorable passphrases
+        with your browser's cryptographic random number source, and shows an honest estimate of how hard they are to guess.
       </p>
       <ul class="chips" aria-label="Highlights">
         <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Nothing leaves your browser</li>
@@ -292,19 +358,49 @@
         <p class="panel-sub">Single-key shortcuts are ignored while you type in a field, and you can turn them off.</p>
       </section>
 
-      <section class="panel" aria-labelledby="privacy-title">
-        <h2 id="privacy-title">Private by design</h2>
+      <section class="panel" aria-labelledby="about-title">
+        <h2 id="about-title">About this tool</h2>
         <p>
-          Everything happens in this page. Passwords are made with <code>crypto.getRandomValues</code> and never sent,
-          logged or saved. Only your settings, such as length and theme, are kept in this browser's local storage.
-          There are no trackers, no analytics and no external requests, so the page keeps working offline.
+          Password Generator is free and open source, built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>.
+          Passwords are made with <code>crypto.getRandomValues</code> and never sent, logged or saved. Only your settings,
+          such as length and theme, are kept in this browser's local storage. There are no trackers, no analytics and no
+          external requests, so the page keeps working offline.
         </p>
         <p>
           Each character or word is chosen with rejection sampling, which avoids the small bias you get from a plain
-          remainder (<code>%</code>) on random numbers.
+          remainder (<code>%</code>) on random numbers. The source code is on
+          <a href="https://github.com/asimcreative/password-generator">GitHub</a> under the MIT License.
         </p>
       </section>
     </div>
+
+    <section class="wrap faq-section" aria-labelledby="faq-title">
+      <div class="panel faq">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>Is this password generator safe to use?</h3>
+            <p>Yes. Every password is made on your device with the Web Crypto API (<code>crypto.getRandomValues</code>) and is never sent, logged or saved. The page makes no network requests and has no trackers.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How long should a strong password be?</h3>
+            <p>Around 64 bits of entropy is strong for most accounts, and 80 or more suits a password manager's main password. A random 12-character password from all four character sets is about 78 bits; the default of 20 characters is about 130 bits.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Password or passphrase: which is better?</h3>
+            <p>Both are strong when they are random. A passphrase uses words from the 7,775-word EFF Large Wordlist, about 12.9 bits per word, so six words give about 77.5 bits and are easier to type and remember than random characters.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can I generate many passwords at once?</h3>
+            <p>Yes. The bulk list creates up to 100 passwords or passphrases with your current settings, with a copy button for each one and Copy all for the whole list, one per line.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Does it work offline, and is it free?</h3>
+            <p>Yes to both. It is a single static page under the MIT License with no external requests, so once it has loaded it keeps working without an internet connection.</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
