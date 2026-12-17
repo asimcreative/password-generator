@@ -2,9 +2,9 @@
 
 **A secure password and passphrase generator that runs entirely in your browser.** It uses `crypto.getRandomValues` with unbiased rejection sampling, shows an honest entropy estimate in bits, creates bulk lists and can clear your clipboard after copying. No build step, no dependencies, works offline, and nothing ever leaves the page.
 
+[![CI](https://github.com/asimcreative/password-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/password-generator/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-00a67d.svg)](LICENSE)
 ![No build step](https://img.shields.io/badge/build-none-00a67d.svg)
-![Tests: node:test](https://img.shields.io/badge/tests-node%3Atest-00a67d.svg)
 
 **Live demo:** https://asimcreative.github.io/password-generator/
 
