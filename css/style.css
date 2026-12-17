@@ -240,9 +240,8 @@ p {
 
 .wrap {
   width: 100%;
-  max-width: 1120px;
   margin-inline: auto;
-  padding-inline: clamp(16px, 4vw, 32px);
+  padding-inline: clamp(16px, 3vw, 48px);
 }
 
 .file-banner,
@@ -388,9 +387,9 @@ p {
 }
 
 .hero h1 {
-  max-width: 18ch;
+  max-width: 24ch;
   margin: 18px auto 0;
-  font-size: clamp(2rem, 5.4vw, 3.4rem);
+  font-size: clamp(1.9rem, 4.6vw, 3.1rem);
   font-weight: 750;
   letter-spacing: -0.035em;
 }
@@ -460,6 +459,33 @@ p {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
   margin-top: 20px;
+}
+
+.faq-section {
+  margin-top: 20px;
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 4px 32px;
+  margin-top: 8px;
+}
+
+.faq-item h3 {
+  margin: 14px 0 6px;
+  font-size: 1rem;
+  font-weight: 650;
+  color: var(--text);
+}
+
+.faq-item p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.info p + p {
+  margin-top: 10px;
 }
 
 .panel {
