@@ -33,6 +33,9 @@ export function createAutoClear({ status, delay, announce }) {
   let deadline = 0;
   /** @type {(() => void) | null} */
   let pendingFocus = null;
+  // Bumped by every copy and cancel, so a clear that is still waiting on the
+  // clipboard can tell it has been overtaken and must not touch the new state.
+  let generation = 0;
 
   function stop() {
     clearInterval(interval);
@@ -54,7 +57,10 @@ export function createAutoClear({ status, delay, announce }) {
       report('This browser does not let the page clear the clipboard here.');
       return;
     }
-    const decision = clearDecision(await readIfAllowed(), copied);
+    const run = generation;
+    const current = await readIfAllowed();
+    if (run !== generation) return;
+    const decision = clearDecision(current, copied);
     if (decision === 'keep') {
       report('You copied something else since, so the clipboard was left alone.');
       copied = '';
@@ -62,9 +68,11 @@ export function createAutoClear({ status, delay, announce }) {
     }
     try {
       await navigator.clipboard.writeText('');
+      if (run !== generation) return;
       report('Clipboard cleared.');
       copied = '';
     } catch {
+      if (run !== generation) return;
       // Writing needs the page to have focus. Try again when it comes back.
       report('The clipboard will be cleared when you return to this tab.');
       pendingFocus = () => {
@@ -89,6 +97,7 @@ export function createAutoClear({ status, delay, announce }) {
     /** @param {string} value */
     track(value) {
       stop();
+      generation += 1;
       const seconds = delay();
       if (!seconds) {
         status.textContent = '';
@@ -102,6 +111,7 @@ export function createAutoClear({ status, delay, announce }) {
     },
     cancel() {
       stop();
+      generation += 1;
       copied = '';
       status.textContent = '';
     },

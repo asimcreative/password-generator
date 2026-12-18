@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- Clipboard auto-clear: copying a new password while an earlier clear was still reading or writing the clipboard could leave the new password uncleared (the old clear reset the tracked value) or leave a stale clear-on-focus that wiped it before its own timer. An old clear now stops as soon as a newer copy or cancel has taken over, with tests that drive the timer and clipboard step by step.
+
 ## 1.0.1 - 2026-12-16
 
 ### Changed
