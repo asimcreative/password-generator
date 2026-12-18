@@ -17,6 +17,11 @@ function deferred() {
 
 const flush = () => new Promise((resolve) => setImmediate(resolve));
 
+/** Lets the countdown run out one interval at a time, as it does in a browser. */
+function runOutTimer() {
+  for (let second = 0; second < 15; second += 1) mock.timers.tick(1000);
+}
+
 /** @type {{ readGranted: boolean, reads: ReturnType<typeof deferred>[], writes: { text: string, result: ReturnType<typeof deferred> }[] }} */
 let clipboard;
 /** @type {Set<Function>} */
@@ -68,7 +73,7 @@ test('a copy made while the clipboard is being read is still cleared later', asy
   clipboard.readGranted = true;
   const { autoClear } = setup();
   autoClear.track('first');
-  mock.timers.tick(15000);
+  runOutTimer();
   await flush();
   assert.equal(clipboard.reads.length, 1, 'the first timer reads the clipboard');
 
@@ -78,7 +83,7 @@ test('a copy made while the clipboard is being read is still cleared later', asy
   await flush();
   assert.equal(clipboard.writes.length, 0);
 
-  mock.timers.tick(15000);
+  runOutTimer();
   await flush();
   clipboard.reads[1].resolve('second');
   await flush();
@@ -88,7 +93,7 @@ test('a copy made while the clipboard is being read is still cleared later', asy
 test('a copy made while a clear is failing does not leave a stale clear-on-focus behind', async () => {
   const { status, autoClear } = setup();
   autoClear.track('first');
-  mock.timers.tick(15000);
+  runOutTimer();
   await flush();
   assert.equal(clipboard.writes.length, 1);
 
@@ -104,7 +109,7 @@ test('a copy made while a clear is failing does not leave a stale clear-on-focus
 test('a clear that fails without focus still retries when the tab gets focus back', async () => {
   const { status, autoClear } = setup();
   autoClear.track('first');
-  mock.timers.tick(15000);
+  runOutTimer();
   await flush();
   clipboard.writes[0].result.reject(new Error('Document is not focused.'));
   await flush();
