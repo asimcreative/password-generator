@@ -77,7 +77,7 @@ The pure logic in `js/lib/` is covered by unit tests using the built-in `node:te
 npm test
 ```
 
-They check that biased values are rejected (with a deterministic random source), a chi-square uniformity sanity check against the real `crypto` source, that length, character sets, look-alike exclusion and *use every set* are honoured over thousands of runs, exact entropy values (including a brute-force check of the inclusion-exclusion count), passphrase word counts and separators, the word list size and uniqueness, settings validation, the clipboard decision and the keyboard shortcut rules.
+They check that biased values are rejected (with a deterministic random source), a chi-square uniformity sanity check against the real `crypto` source, that length, character sets, look-alike exclusion and *use every set* are honoured over thousands of runs, exact entropy values (including a brute-force check of the inclusion-exclusion count), passphrase word counts and separators, the word list size and uniqueness, settings validation, the clipboard decision, the auto-clear timer when a new copy arrives while a clear is still in progress, and the keyboard shortcut rules.
 
 ## Project structure
 
