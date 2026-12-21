@@ -43,6 +43,7 @@ test('valid values survive a round trip', () => {
     length: 32,
     symbols: false,
     excludeAmbiguous: true,
+    exclude: '<>&',
     words: 7,
     separator: ' ',
     capitalize: true,
@@ -53,6 +54,11 @@ test('valid values survive a round trip', () => {
   };
   assert.deepEqual(parseSettings(JSON.stringify(custom)), custom);
   assert.equal(normalizeSettings({ separator: '' }).separator, '');
+});
+
+test('the exclude list keeps each possible character once', () => {
+  assert.equal(normalizeSettings({ exclude: '<<> &é"a' }).exclude, '<>&a');
+  assert.equal(normalizeSettings({ exclude: 5 }).exclude, '');
 });
 
 test('clampInt', () => {

@@ -1,3 +1,4 @@
+import { setOf } from './charsets.js';
 import { MAX_WORDS, MIN_WORDS, SEPARATORS } from './passphrase.js';
 import { MAX_LENGTH, MIN_LENGTH } from './password.js';
 
@@ -23,6 +24,7 @@ export const AUTO_CLEAR_CHOICES = Object.freeze([0, 15, 30, 60, 120]);
  * @property {boolean} digits
  * @property {boolean} symbols
  * @property {boolean} excludeAmbiguous
+ * @property {string} exclude
  * @property {boolean} requireEach
  * @property {number} words
  * @property {string} separator
@@ -42,6 +44,7 @@ export const DEFAULTS = Object.freeze({
   digits: true,
   symbols: true,
   excludeAmbiguous: false,
+  exclude: '',
   requireEach: true,
   words: 5,
   separator: '-',
@@ -73,6 +76,16 @@ function bool(value, fallback) {
 }
 
 /**
+ * The characters to leave out: each once, and only ones that could occur.
+ *
+ * @param {unknown} value
+ */
+function excludeList(value) {
+  if (typeof value !== 'string') return '';
+  return Array.from(new Set(value)).filter((c) => setOf(c) !== null).join('');
+}
+
+/**
  * Turns anything (parsed JSON, form values, nothing) into valid settings.
  *
  * @param {unknown} raw
@@ -91,6 +104,7 @@ export function normalizeSettings(raw) {
     digits: bool(input.digits, d.digits),
     symbols: bool(input.symbols, d.symbols),
     excludeAmbiguous: bool(input.excludeAmbiguous, d.excludeAmbiguous),
+    exclude: excludeList(input.exclude),
     requireEach: bool(input.requireEach, d.requireEach),
     words: clampInt(input.words, MIN_WORDS, MAX_WORDS, d.words),
     separator:

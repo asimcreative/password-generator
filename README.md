@@ -16,6 +16,7 @@ Password Generator is a free, open-source strong password generator for anyone w
 - **Passphrases** of 3 to 20 words from the EFF Large Wordlist, with a choice of separator, optional capitalisation and an optional number.
 - **Cryptographically secure and unbiased.** Every character and word comes from the Web Crypto API, and indices are chosen by rejection sampling, so there is no modulo bias.
 - **Avoid look-alike characters** (`I l 1 | O 0 o`) when a password has to be read or typed by hand.
+- **Leave out any other characters**, for sites that refuse some symbols. The entropy figure follows the smaller pool.
 - **Use every selected set at least once**, without skewing the odds (see [How it works](#how-it-works)).
 - **Entropy in bits with the arithmetic shown**, a five-step strength meter and an average time to guess at 10 billion guesses per second.
 - **Bulk list** of up to 100 passwords or passphrases, with per-item copy and copy all (one per line).

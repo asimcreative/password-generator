@@ -26,21 +26,21 @@ export const AMBIGUOUS = 'Il1|O0o';
  * @property {boolean} digits
  * @property {boolean} symbols
  * @property {boolean} excludeAmbiguous
+ * @property {string} [exclude]  More characters to leave out, such as symbols a site refuses.
  */
 
 /**
- * The selected sets, each with ambiguous characters removed when asked.
+ * The selected sets, without ambiguous characters (when asked) and without
+ * the characters listed in `exclude`.
  * Sets left empty after filtering are dropped.
  *
  * @param {SetOptions} options
  * @returns {CharacterSet[]}
  */
 export function activeSets(options) {
+  const unwanted = (options.excludeAmbiguous ? AMBIGUOUS : '') + (options.exclude ?? '');
   return CHARACTER_SETS.filter((set) => options[set.id])
-    .map((set) => ({
-      ...set,
-      chars: options.excludeAmbiguous ? removeChars(set.chars, AMBIGUOUS) : set.chars,
-    }))
+    .map((set) => ({ ...set, chars: removeChars(set.chars, unwanted) }))
     .filter((set) => set.chars.length > 0);
 }
 

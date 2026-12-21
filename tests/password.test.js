@@ -39,6 +39,21 @@ test('ambiguous characters never appear when excluded', () => {
   }
 });
 
+test('excluded characters never appear, also when one set is almost used up', () => {
+  const options = { ...BASE, length: 4, requireEach: true, exclude: '<>&%#012345678' };
+  for (let i = 0; i < 500; i += 1) {
+    const password = createPassword(options);
+    for (const c of options.exclude) assert.ok(!password.includes(c), `${c} in ${password}`);
+    assert.ok(password.includes('9'), 'the only digit left is still required');
+  }
+});
+
+test('excluding everything is reported as a problem', () => {
+  const options = { ...BASE, lower: false, upper: false, symbols: false, exclude: '0123456789' };
+  assert.equal(passwordProblem(options), 'Every character of the selected sets is left out.');
+  assert.throws(() => createPassword(options), RangeError);
+});
+
 test('require-each is honoured over many short passwords', () => {
   const combos = [
     { ...BASE, length: 4, requireEach: true },

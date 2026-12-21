@@ -38,6 +38,7 @@ const ui = {
   digits: /** @type {HTMLInputElement} */ (byId('set-digits')),
   symbols: /** @type {HTMLInputElement} */ (byId('set-symbols')),
   excludeAmbiguous: /** @type {HTMLInputElement} */ (byId('exclude-ambiguous')),
+  exclude: /** @type {HTMLInputElement} */ (byId('exclude')),
   requireEach: /** @type {HTMLInputElement} */ (byId('require-each')),
   words: /** @type {HTMLInputElement} */ (byId('words')),
   wordsRange: /** @type {HTMLInputElement} */ (byId('words-range')),
@@ -111,6 +112,7 @@ function readSettings() {
     digits: ui.digits.checked,
     symbols: ui.symbols.checked,
     excludeAmbiguous: ui.excludeAmbiguous.checked,
+    exclude: ui.exclude.value,
     requireEach: ui.requireEach.checked,
     words: ui.words.value,
     separator: ui.separator.value,
@@ -130,6 +132,7 @@ function writeSettings(s) {
   ui.digits.checked = s.digits;
   ui.symbols.checked = s.symbols;
   ui.excludeAmbiguous.checked = s.excludeAmbiguous;
+  ui.exclude.value = s.exclude;
   ui.requireEach.checked = s.requireEach;
   ui.words.value = ui.wordsRange.value = String(s.words);
   ui.separator.value = s.separator;
@@ -273,14 +276,15 @@ pairRange(ui.wordsRange, ui.words);
 
 ui.form.addEventListener('change', (event) => {
   const target = /** @type {HTMLElement} */ (event.target);
-  // Sliders and number boxes are handled by pairRange.
-  if ([ui.length, ui.words, ui.lengthRange, ui.wordsRange].includes(/** @type {HTMLInputElement} */ (target))) return;
+  // Sliders and number boxes are handled by pairRange, the exclude box below.
+  if ([ui.length, ui.words, ui.lengthRange, ui.wordsRange, ui.exclude].includes(/** @type {HTMLInputElement} */ (target))) return;
   regenerate();
 });
 ui.form.addEventListener('submit', (event) => {
   event.preventDefault();
   regenerate();
 });
+ui.exclude.addEventListener('input', regenerate);
 ui.modeInputs.forEach((input) => input.addEventListener('change', regenerate));
 ui.regenerate.addEventListener('click', regenerate);
 ui.copy.addEventListener('click', copyCurrent);
