@@ -7,6 +7,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Fixed
 
 - Clipboard auto-clear: copying a new password while an earlier clear was still reading or writing the clipboard could leave the new password uncleared (the old clear reset the tracked value) or leave a stale clear-on-focus that wiped it before its own timer. An old clear now stops as soon as a newer copy or cancel has taken over, with tests that drive the timer and clipboard step by step.
+- Screen readers announced only the first of several equal messages, so pressing New password or Copy again was silent when the text did not change ("Copied to clipboard"). A repeated message now clears the live region first and is announced every time.
 
 ## 1.0.1 - 2026-12-16
 
