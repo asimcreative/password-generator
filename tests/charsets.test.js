@@ -33,6 +33,14 @@ test('excludeAmbiguous strips look-alike characters', () => {
   for (const c of AMBIGUOUS) assert.ok(!joined.includes(c), c);
 });
 
+test('exclude leaves out the listed characters, on top of the look-alikes', () => {
+  const sizes = (/** @type {object} */ extra) =>
+    Object.fromEntries(activeSets({ ...ALL, ...extra }).map((s) => [s.id, s.chars.length]));
+  assert.deepEqual(sizes({ exclude: '<>&a' }), { lower: 25, upper: 26, digits: 10, symbols: 25 });
+  assert.deepEqual(sizes({ exclude: '<|', excludeAmbiguous: true }), { lower: 24, upper: 24, digits: 8, symbols: 26 });
+  assert.deepEqual(sizes({ exclude: '0123456789' }), { lower: 26, upper: 26, symbols: 28 }, 'an emptied set is dropped');
+});
+
 test('removeChars and setOf', () => {
   assert.equal(removeChars('abc0O1', '0O'), 'abc1');
   assert.equal(setOf('a'), 'lower');

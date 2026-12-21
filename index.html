@@ -242,6 +242,12 @@
               <label class="check"><input type="checkbox" id="exclude-ambiguous"> <span>Avoid look-alikes <code>I l 1 | O 0 o</code></span></label>
               <label class="check"><input type="checkbox" id="require-each" checked> <span>Use every selected set at least once</span></label>
             </div>
+
+            <div class="field">
+              <label for="exclude">Leave out these characters</label>
+              <input type="text" id="exclude" maxlength="94" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="exclude-hint">
+              <p class="hint" id="exclude-hint">For sites that refuse some symbols, for example <code>&lt;&gt;&amp;%</code></p>
+            </div>
           </div>
 
           <div id="passphrase-options" hidden>

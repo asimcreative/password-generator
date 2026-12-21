@@ -1,4 +1,4 @@
-import { activeSets } from './charsets.js';
+import { CHARACTER_SETS, activeSets } from './charsets.js';
 import { defaultSource, randomBelow } from './random.js';
 
 export const MIN_LENGTH = 4;
@@ -29,7 +29,11 @@ export function passwordPool(options) {
  */
 export function passwordProblem(options) {
   const { sets } = passwordPool(options);
-  if (sets.length === 0) return 'Pick at least one character set.';
+  if (sets.length === 0) {
+    return CHARACTER_SETS.some((set) => options[set.id])
+      ? 'Every character of the selected sets is left out.'
+      : 'Pick at least one character set.';
+  }
   if (!Number.isInteger(options.length) || options.length < MIN_LENGTH || options.length > MAX_LENGTH) {
     return `Length must be a whole number from ${MIN_LENGTH} to ${MAX_LENGTH}.`;
   }
@@ -68,8 +72,9 @@ export function createPassword(options, source = defaultSource()) {
   const { sets, chars } = passwordPool(options);
   const pool = Array.from(chars);
 
-  // The worst case (4 characters, all 4 sets, ambiguous characters removed)
-  // succeeds about 6% of the time, so this cap is never reached in practice.
+  // With full sets the worst case (4 characters, all 4 sets) succeeds about 6%
+  // of the time. Leaving out characters can bring that below 0.1%, which still
+  // makes reaching this cap practically impossible.
   for (let attempt = 0; attempt < 100_000; attempt += 1) {
     let password = '';
     for (let i = 0; i < options.length; i += 1) password += pool[randomBelow(pool.length, source)];
