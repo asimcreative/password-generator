@@ -63,6 +63,30 @@ export async function copyText(text) {
 }
 
 /**
+ * Puts a message in a live region. Screen readers only announce a change, so
+ * a message that repeats the current text is cleared first and set a moment
+ * later; otherwise the second "Copied to clipboard" would be silent.
+ *
+ * @param {HTMLElement} region
+ * @returns {(message: string) => void}
+ */
+export function createAnnouncer(region) {
+  /** @type {ReturnType<typeof setTimeout> | undefined} */
+  let timer;
+  return (message) => {
+    clearTimeout(timer);
+    if (region.textContent !== message) {
+      region.textContent = message;
+      return;
+    }
+    region.textContent = '';
+    timer = setTimeout(() => {
+      region.textContent = message;
+    }, 50);
+  };
+}
+
+/**
  * Short visual confirmation. Screen readers get the same message through
  * the toast's role="status".
  *
@@ -71,8 +95,9 @@ export async function copyText(text) {
 export function createToast(toast) {
   /** @type {ReturnType<typeof setTimeout> | undefined} */
   let timer;
+  const say = createAnnouncer(toast);
   return (/** @type {string} */ message) => {
-    toast.textContent = message;
+    say(message);
     toast.classList.add('is-visible');
     clearTimeout(timer);
     timer = setTimeout(() => toast.classList.remove('is-visible'), 2200);

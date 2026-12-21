@@ -14,7 +14,7 @@ import { isTextField, shortcutFor } from './lib/shortcuts.js';
 import { WORDS } from './lib/wordlist.js';
 import { renderBulk } from './ui/bulk.js';
 import { createAutoClear } from './ui/clipboard.js';
-import { byId, copyText, createToast, debounce } from './ui/dom.js';
+import { byId, copyText, createAnnouncer, createToast, debounce } from './ui/dom.js';
 import { renderResult, renderStrength } from './ui/output.js';
 import { initTheme } from './ui/theme.js';
 
@@ -64,13 +64,12 @@ const strengthView = {
 };
 
 const toast = createToast(byId('toast'));
+const say = createAnnouncer(ui.announcer);
 
 const autoClear = createAutoClear({
   status: ui.clipboardStatus,
   delay: () => readSettings().autoClear,
-  announce: (message) => {
-    ui.announcer.textContent = message;
-  },
+  announce: say,
 });
 
 /** The value on screen. Kept in memory only, never stored. */
@@ -174,9 +173,7 @@ function createOne(s) {
   return s.mode === 'passphrase' ? createPassphrase(s) : createPassword(s);
 }
 
-const announce = debounce((/** @type {string} */ message) => {
-  ui.announcer.textContent = message;
-}, 700);
+const announce = debounce(say, 700);
 
 function regenerate() {
   const s = readSettings();
@@ -241,7 +238,7 @@ function createBulk() {
   ui.bulkEmpty.hidden = true;
   ui.bulkCopy.disabled = false;
   const kind = s.mode === 'passphrase' ? 'passphrases' : 'passwords';
-  ui.announcer.textContent = `Created a list of ${count} ${kind}.`;
+  say(`Created a list of ${count} ${kind}.`);
 }
 
 /**
